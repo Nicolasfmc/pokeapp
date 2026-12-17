@@ -19,7 +19,7 @@ export async function CardPrintingDetail({ printing }: CardPrintingDetailProps) 
         <div>
           <Link
             href="/cards"
-            className="text-sm text-[color-mix(in_srgb,var(--sb-ink)_55%,transparent)] no-underline hover:text-[var(--sb-accent)]"
+            className="text-sm text-[color-mix(in_srgb,var(--sb-ink)_55%,transparent)] no-underline hover:text-[var(--sb-accent-ink)]"
           >
             {t("cards.backToSearch")}
           </Link>
@@ -109,7 +109,7 @@ export async function CardPrintingDetail({ printing }: CardPrintingDetailProps) 
               {set ? (
                 <Link
                   href={`/cards/sets/${set.id}`}
-                  className="text-sm font-semibold text-[var(--sb-accent)] no-underline hover:underline"
+                  className="text-sm font-semibold text-[var(--sb-accent-ink)] no-underline hover:underline"
                 >
                   {t("cards.seeSet")}
                 </Link>
@@ -117,7 +117,7 @@ export async function CardPrintingDetail({ printing }: CardPrintingDetailProps) 
               {logical ? (
                 <Link
                   href={`/cards/logical/${logical.id}`}
-                  className="text-sm font-semibold text-[var(--sb-accent)] no-underline hover:underline"
+                  className="text-sm font-semibold text-[var(--sb-accent-ink)] no-underline hover:underline"
                 >
                   {t("cards.logicalCard")}
                 </Link>

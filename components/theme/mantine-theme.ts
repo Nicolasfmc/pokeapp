@@ -1,4 +1,13 @@
-import { createTheme, type MantineColorsTuple } from "@mantine/core";
+import {
+  Combobox,
+  createTheme,
+  Menu,
+  Popover,
+  Switch,
+  type MantineColorsTuple,
+  type MantineTransition,
+} from "@mantine/core";
+import themeClasses from "./theme.module.css";
 
 const ember: MantineColorsTuple = [
   "#fff8ef",
@@ -26,6 +35,18 @@ const ink: MantineColorsTuple = [
   "#0b1624",
 ];
 
+/**
+ * Escala + fade sem transform-origin fixo: a origem vem do CSS
+ * (theme.module.css), conforme o lado em que o dropdown abriu.
+ */
+const originPop: MantineTransition = {
+  in: { opacity: 1, transform: "scale(1)" },
+  out: { opacity: 0, transform: "scale(0.94)" },
+  transitionProperty: "transform, opacity",
+};
+
+const dropdownTransition = { transition: originPop, duration: 160, timingFunction: "cubic-bezier(0.2, 0, 0, 1)" };
+
 export const mantineTheme = createTheme({
   primaryColor: "ember",
   colors: {
@@ -40,4 +61,31 @@ export const mantineTheme = createTheme({
   },
   defaultRadius: "md",
   cursorType: "pointer",
+  // Texto branco sobre o laranja (#e08a1c) tinha contraste 2.7:1; com
+  // autoContrast os botões/badges preenchidos usam texto escuro (7.6:1).
+  autoContrast: true,
+  // Transições do Mantine (modais, menus, notificações) somem com prefers-reduced-motion.
+  respectReducedMotion: true,
+  components: {
+    Switch: Switch.extend({
+      classNames: {
+        root: themeClasses.switchRoot,
+        input: themeClasses.switchInput,
+        track: themeClasses.switchTrack,
+        thumb: themeClasses.switchThumb,
+      },
+    }),
+    Menu: Menu.extend({
+      defaultProps: { transitionProps: dropdownTransition },
+      classNames: { dropdown: themeClasses.dropdown },
+    }),
+    Popover: Popover.extend({
+      defaultProps: { transitionProps: dropdownTransition },
+      classNames: { dropdown: themeClasses.dropdown },
+    }),
+    Combobox: Combobox.extend({
+      defaultProps: { transitionProps: dropdownTransition },
+      classNames: { dropdown: themeClasses.dropdown },
+    }),
+  },
 });

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Tabs } from "@mantine/core";
+import { GlideTabsList } from "@/components/motion/GlideTabsList";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 export type TournamentsTab = "logs" | "hosted";
@@ -24,6 +25,7 @@ export function TournamentsTabs({
 
   return (
     <Tabs
+      variant="none"
       value={tab}
       onChange={(value) => {
         const next: TournamentsTab = value === "hosted" ? "hosted" : "logs";
@@ -31,10 +33,14 @@ export function TournamentsTabs({
         router.replace(next === "hosted" ? `${pathname}?tab=hosted` : pathname, { scroll: false });
       }}
     >
-      <Tabs.List mb="lg">
-        <Tabs.Tab value="logs">{t("hosted.tabLogs")}</Tabs.Tab>
-        <Tabs.Tab value="hosted">{t("hosted.tabHosted")}</Tabs.Tab>
-      </Tabs.List>
+      <GlideTabsList
+        value={tab}
+        className="mb-6"
+        tabs={[
+          { value: "logs", label: t("hosted.tabLogs") },
+          { value: "hosted", label: t("hosted.tabHosted") },
+        ]}
+      />
       <Tabs.Panel value="logs">{logs}</Tabs.Panel>
       <Tabs.Panel value="hosted">{hosted}</Tabs.Panel>
     </Tabs>

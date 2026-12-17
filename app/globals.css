@@ -17,6 +17,8 @@
   --sb-line: #c9d6e2;
   --sb-accent: #e08a1c;
   --sb-accent-soft: #fff1db;
+  /* Accent legível como texto sobre fundo claro (contraste ≥ 4.5:1). */
+  --sb-accent-ink: #98590d;
   --sb-glow: rgba(224, 138, 28, 0.18);
   --background: var(--sb-surface);
   --foreground: var(--sb-ink);
@@ -44,6 +46,7 @@ html[data-mantine-color-scheme="dark"] {
   --sb-line: #2a3b50;
   --sb-accent: #f0a43a;
   --sb-accent-soft: #3a2a14;
+  --sb-accent-ink: #f0a43a;
   --sb-glow: rgba(240, 164, 58, 0.2);
   --background: var(--sb-surface);
   --foreground: var(--sb-ink);
@@ -100,4 +103,14 @@ body {
   -webkit-background-clip: text;
   color: transparent;
   animation: sb-sheen 6s ease-in-out infinite alternate;
+}
+
+/* Quem pede menos movimento no sistema não vê as entradas nem o brilho do logo. */
+@media (prefers-reduced-motion: reduce) {
+  .sb-rise,
+  .sb-rise-delay,
+  .sb-brand-sheen,
+  [class*="animate-[sb-rise"] {
+    animation: none !important;
+  }
 }

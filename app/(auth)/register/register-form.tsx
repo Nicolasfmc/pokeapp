@@ -126,7 +126,7 @@ export function RegisterForm() {
           component={Link}
           href="/login"
           span
-          c="ember"
+          c="var(--sb-accent-ink)"
           fw={600}
           className="no-underline"
         >

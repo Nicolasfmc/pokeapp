@@ -1,0 +1,262 @@
+/*
+ * Microinterações compartilhadas (WS-D). Tudo aqui respeita
+ * prefers-reduced-motion: a informação continua visível, só o movimento sai.
+ */
+
+/* ---------- Hold to confirm ---------- */
+.hold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.holdFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hold-fill, color-mix(in srgb, var(--mantine-color-red-6) 22%, transparent));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.hold[data-holding] .holdFill {
+  transform: scaleX(1);
+  transition: transform var(--hold-ms, 900ms) linear;
+}
+
+.hold[data-confirmed] .holdFill {
+  transform: scaleX(1);
+  background: color-mix(in srgb, var(--mantine-color-red-6) 35%, transparent);
+}
+
+.hold[data-holding] {
+  transform: scale(0.97);
+  transition: transform 160ms ease;
+}
+
+/* ---------- Button to progress ---------- */
+.progress {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.progressTrack {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.progress[data-active] .progressTrack,
+.progress[data-finishing] .progressTrack {
+  opacity: 1;
+}
+
+.progressBar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  background: color-mix(in srgb, white 24%, transparent);
+  transition: transform 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.progress[data-active] .progressBar {
+  /* Avança rápido no começo e desacelera: sem total conhecido, nunca "termina" sozinha. */
+  transition: transform 6s cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+
+.progressLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Magnetic ---------- */
+.magnetic {
+  display: inline-flex;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.magnetic[data-tracking] {
+  transition: transform 120ms ease-out;
+}
+
+/* ---------- Tab pill glide ---------- */
+.pillList {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sb-mist) 55%, transparent);
+  border: 1px solid var(--sb-line);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pillList::-webkit-scrollbar {
+  display: none;
+}
+
+.pillTab {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--mantine-font-size-sm);
+  color: color-mix(in srgb, var(--sb-ink) 70%, transparent);
+  background: transparent;
+  transition: color 180ms ease;
+}
+
+.pillTab:hover {
+  background: transparent;
+  color: var(--sb-ink);
+}
+
+.pillTab[data-active] {
+  color: var(--sb-ink);
+}
+
+.pillTab:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+
+.pillIndicator {
+  border-radius: 999px;
+  background: var(--sb-panel);
+  box-shadow:
+    0 1px 2px rgba(11, 22, 36, 0.12),
+    0 0 0 1px var(--sb-line);
+  transition-timing-function: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* ---------- Search expand ---------- */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  width: 34px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition:
+    width 320ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.search[data-open] {
+  width: min(280px, calc(100vw - 32px));
+  background: var(--sb-panel);
+  border-color: var(--sb-line);
+  box-shadow: 0 0 0 3px var(--sb-glow);
+}
+
+.searchButton {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sb-ink);
+  cursor: pointer;
+}
+
+.searchButton:hover {
+  background: color-mix(in srgb, var(--sb-mist) 60%, transparent);
+}
+
+.searchButton:focus-visible,
+.searchInput:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--sb-ink);
+  font-size: 16px; /* evita zoom automático no iOS */
+  padding-right: 12px;
+  opacity: 0;
+  transition: opacity 160ms ease 80ms;
+}
+
+.searchInput:focus-visible {
+  outline: none;
+}
+
+.search[data-open] .searchInput {
+  opacity: 1;
+}
+
+.searchInput::placeholder {
+  color: color-mix(in srgb, var(--sb-ink) 50%, transparent);
+}
+
+
+@media (max-width: 47.99em) {
+  /* No celular a busca aberta cobre a barra inteira, em vez de empurrar o resto. */
+  .search[data-open] {
+    position: absolute;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    z-index: 5;
+  }
+}
+
+/* ---------- Skeleton handoff ---------- */
+.skeletonFade {
+  animation: sb-skeleton-in 240ms ease-out both;
+}
+
+@keyframes sb-skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold[data-holding],
+  .magnetic,
+  .magnetic[data-tracking],
+  .search,
+  .searchInput,
+  .progressBar,
+  .progress[data-active] .progressBar {
+    transition: none;
+  }
+  .magnetic {
+    transform: none;
+  }
+  .skeletonFade {
+    animation: none;
+  }
+}

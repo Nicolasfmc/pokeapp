@@ -1,35 +1,63 @@
 "use client";
 
 import Link from "next/link";
-import { AppShell, Box, Burger, Button, Group, Text, useMantineColorScheme } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
+import {
+  AppShell,
+  Burger,
+  Group,
+  Switch,
+  Text,
+  useComputedColorScheme,
+  useMantineColorScheme,
+} from "@mantine/core";
+import { useDisclosure, useMounted } from "@mantine/hooks";
 import { AppNav } from "@/components/shell/AppNav";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
+import { SearchExpand } from "@/components/shell/SearchExpand";
 
-// Labels must not depend on the color scheme during render: the server always
-// renders light, so a dark user would get a hydration mismatch (which forces a
-// client re-render and leaves duplicated Mantine styles, e.g. a stuck navbar).
-// Both labels are rendered and CSS (lightHidden/darkHidden) shows the right one.
+function SunIcon() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="12" cy="12" r="5" fill="#e08a1c" />
+      <path
+        d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+        stroke="#e08a1c"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 24 24" aria-hidden>
+      <path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5Z" fill="#425a71" />
+    </svg>
+  );
+}
+
+// The server always renders light. To avoid a hydration mismatch (which forces
+// a client re-render and leaves duplicated Mantine styles, e.g. a stuck navbar),
+// the switch renders "off" until mounted and only then reads the real scheme.
 function ColorSchemeToggle() {
-  const { toggleColorScheme } = useMantineColorScheme();
+  const { setColorScheme } = useMantineColorScheme();
+  const computed = useComputedColorScheme("light");
+  const mounted = useMounted();
   const { t } = useI18n();
+  const dark = mounted && computed === "dark";
 
   return (
-    <Button
-      variant="subtle"
+    <Switch
+      size="md"
       color="ink"
-      size="compact-sm"
-      aria-label={t("shell.toggleTheme")}
-      onClick={toggleColorScheme}
-    >
-      <Box component="span" lightHidden>
-        {t("shell.lightTheme")}
-      </Box>
-      <Box component="span" darkHidden>
-        {t("shell.darkTheme")}
-      </Box>
-    </Button>
+      checked={dark}
+      onChange={(event) => setColorScheme(event.currentTarget.checked ? "dark" : "light")}
+      aria-label={t("shell.darkTheme")}
+      title={t("shell.toggleTheme")}
+      thumbIcon={dark ? <MoonIcon /> : <SunIcon />}
+    />
   );
 }
 
@@ -67,7 +95,8 @@ export function AppShellLayout({ children }: { children: React.ReactNode }) {
               SleeveBuild
             </Text>
           </Group>
-          <Group gap={4} wrap="nowrap">
+          <Group gap={8} wrap="nowrap">
+            <SearchExpand />
             <LanguageSwitcher />
             <ColorSchemeToggle />
           </Group>

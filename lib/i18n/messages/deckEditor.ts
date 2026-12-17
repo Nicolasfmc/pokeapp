@@ -65,6 +65,7 @@ export const deckEditor = defineMessages({
     "Sleevar aloca impressões do inventário. A transferência desmonta a origem atomicamente.",
   ],
   "sleeve.mark": ["Mark as sleeved", "Marcar como sleevado"],
+  "sleeve.marking": ["Sleeving…", "Sleevando…"],
   "sleeve.unsleeve": ["Unsleeve", "Desmontar"],
   "sleeve.transferFrom": ["Transfer from a sleeved deck", "Transferir de deck sleevado"],
   "sleeve.source": ["Source", "Origem"],

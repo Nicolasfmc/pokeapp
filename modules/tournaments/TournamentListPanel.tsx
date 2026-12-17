@@ -16,6 +16,7 @@ import {
   SimpleGrid,
 } from "@mantine/core";
 import type { FormatOption, TournamentListItemDto } from "./types";
+import { HoldToConfirmButton } from "@/components/motion/HoldToConfirmButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 async function readError(response: Response) {
@@ -279,16 +280,16 @@ export function TournamentListPanel({
                 >
                   {t("tournaments.open")}
                 </Button>
-                <Button
+                <HoldToConfirmButton
                   variant="subtle"
                   color="red"
                   size="compact-sm"
                   aria-label={t("tournaments.deleteNamed", { name: tournament.name })}
                   loading={pendingId === tournament.id}
-                  onClick={() => void onDelete(tournament.id)}
+                  onConfirm={() => void onDelete(tournament.id)}
                 >
                   {t("common.delete")}
-                </Button>
+                </HoldToConfirmButton>
               </Group>
             </Group>
           ))}

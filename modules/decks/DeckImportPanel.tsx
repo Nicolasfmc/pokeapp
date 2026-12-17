@@ -19,6 +19,7 @@ import {
 import type { InventoryCheckResult } from "@/server/services/inventory-check-compute";
 import { InventoryCheckTable } from "./DeckInventoryCheckPanel";
 import type { DeckDto, UnresolvedImportLine } from "./types";
+import { ProgressButton } from "@/components/motion/ProgressButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 type FormatOption = {
@@ -335,13 +336,14 @@ export function DeckImportPanel() {
             <Button component={Link} href="/decks" variant="subtle">
               {t("common.cancel")}
             </Button>
-            <Button
+            <ProgressButton
               type="submit"
-              loading={pending}
+              pending={pending}
+              pendingLabel={t("decks.importing")}
               disabled={!formatId || !decklist.trim()}
             >
               {t("decks.import")}
-            </Button>
+            </ProgressButton>
           </Group>
         </Stack>
       </form>

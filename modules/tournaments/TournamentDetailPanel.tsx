@@ -21,6 +21,7 @@ import type {
   TournamentDetailDto,
   TournamentMatchSummaryDto,
 } from "./types";
+import { HoldToConfirmButton } from "@/components/motion/HoldToConfirmButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 async function readError(response: Response) {
@@ -324,9 +325,9 @@ export function TournamentDetailPanel({
             {tournament.name}
           </Title>
         </div>
-        <Button color="red" variant="light" loading={pending} onClick={() => void onDelete()}>
+        <HoldToConfirmButton color="red" variant="light" loading={pending} onConfirm={() => void onDelete()}>
           {t("common.delete")}
-        </Button>
+        </HoldToConfirmButton>
       </Group>
 
       {error ? (

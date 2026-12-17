@@ -16,7 +16,7 @@ export async function CardLogicalDetail({ logical }: CardLogicalDetailProps) {
         <div>
           <Link
             href="/cards"
-            className="text-sm text-[color-mix(in_srgb,var(--sb-ink)_55%,transparent)] no-underline hover:text-[var(--sb-accent)]"
+            className="text-sm text-[color-mix(in_srgb,var(--sb-ink)_55%,transparent)] no-underline hover:text-[var(--sb-accent-ink)]"
           >
             {t("cards.backToSearch")}
           </Link>

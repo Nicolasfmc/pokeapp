@@ -18,7 +18,7 @@ export default async function PublicUserNotFound() {
         </Text>
         <Link
           href="/login"
-          className="text-[var(--sb-accent)] no-underline hover:underline"
+          className="text-[var(--sb-accent-ink)] no-underline hover:underline"
         >
           {t("public.goToLogin")}
         </Link>

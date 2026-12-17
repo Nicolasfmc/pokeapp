@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, Group, NumberInput, Stack, Text, Title } from "@mantine/core";
+import { HoldToConfirmButton } from "@/components/motion/HoldToConfirmButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import type { HostedTournamentViewDto } from "../types";
 import { RoundTimer } from "./shared";
@@ -140,17 +141,17 @@ export function OrganizerPanel({
               >
                 {t("hosted.start")}
               </Button>
-              <Button
+              <HoldToConfirmButton
                 variant="subtle"
                 color="red"
                 loading={busy === "delete"}
-                onClick={async () => {
-                  const ok = await run("delete", "", "DELETE", undefined, t("hosted.deleteConfirm"));
+                onConfirm={async () => {
+                  const ok = await run("delete", "", "DELETE");
                   if (ok) onDeleted();
                 }}
               >
                 {t("hosted.delete")}
-              </Button>
+              </HoldToConfirmButton>
             </Group>
           </Stack>
         ) : null}
