@@ -53,12 +53,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <AppProviders locale={locale}>{children}</AppProviders>
-        <span
-          aria-label={t("common.appVersion")}
-          className="pointer-events-none fixed bottom-1.5 right-2.5 z-50 select-none font-[family-name:var(--font-ibm-plex-mono)] text-[11px] text-gray-400"
-        >
-          v{process.env.NEXT_PUBLIC_APP_VERSION}
-        </span>
+        {process.env.NEXT_PUBLIC_APP_VERSION ? (
+          <span
+            aria-label={t("common.appVersion")}
+            className="pointer-events-none fixed bottom-1.5 right-2.5 z-50 hidden select-none font-[family-name:var(--font-ibm-plex-mono)] text-[11px] text-[color-mix(in_srgb,var(--sb-ink)_55%,transparent)] sm:block"
+          >
+            v{process.env.NEXT_PUBLIC_APP_VERSION}
+          </span>
+        ) : null}
       </body>
     </html>
   );

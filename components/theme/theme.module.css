@@ -1,0 +1,66 @@
+/* Ajustes globais de componentes Mantine aplicados pelo tema (WS-D). */
+
+/* ---------- Toggle squash ----------
+ * Ao pressionar, o polegar "achata" na direção em que vai andar e volta com
+ * mola quando chega. Ligado em todos os Switch pelo tema. */
+.switchThumb {
+  transform-origin: left center;
+  transition:
+    inset-inline-start 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms ease;
+}
+
+.switchInput:checked + * > .switchThumb {
+  transform-origin: right center;
+}
+
+.switchRoot:active .switchThumb,
+.switchInput:focus-visible:active + * > .switchThumb {
+  transform: scaleX(1.35) scaleY(0.88);
+}
+
+.switchTrack {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+/* ---------- Origin-aware menu ----------
+ * Menus, popovers e listas de Select crescem a partir do ponto onde foram
+ * abertos (o Mantine marca o lado em data-position). */
+.dropdown {
+  transform-origin: top center;
+}
+.dropdown[data-position='bottom-start'] {
+  transform-origin: top left;
+}
+.dropdown[data-position='bottom-end'] {
+  transform-origin: top right;
+}
+.dropdown[data-position='top'] {
+  transform-origin: bottom center;
+}
+.dropdown[data-position='top-start'] {
+  transform-origin: bottom left;
+}
+.dropdown[data-position='top-end'] {
+  transform-origin: bottom right;
+}
+.dropdown[data-position='left'],
+.dropdown[data-position^='left-'] {
+  transform-origin: center right;
+}
+.dropdown[data-position='right'],
+.dropdown[data-position^='right-'] {
+  transform-origin: center left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switchThumb {
+    transition: none;
+  }
+  .switchRoot:active .switchThumb {
+    transform: none;
+  }
+}

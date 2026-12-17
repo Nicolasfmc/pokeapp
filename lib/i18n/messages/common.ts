@@ -36,6 +36,11 @@ export const common = defineMessages({
   "common.pageOf": ["Page {page} of {total}", "Página {page} de {total}"],
   "common.cards": ["{count} cards", "{count} cartas"],
   "common.appVersion": ["App version", "Versão do app"],
+  "common.holdToConfirm": ["Hold to confirm", "Segure para confirmar"],
+  "common.holdHint": [
+    "Press and hold to confirm. This can't be undone.",
+    "Mantenha pressionado para confirmar. Não dá para desfazer.",
+  ],
 });
 
 /** Labels for enum-like values. Use tEnum("group", value). */

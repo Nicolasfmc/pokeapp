@@ -14,6 +14,8 @@ import {
 import type { DeckDto } from "./types";
 import { DeckCoverPicker } from "./DeckCoverPicker";
 import { CardArt, CardImage } from "@/modules/cards/ui/CardImage";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { HoldToConfirmButton } from "@/components/motion/HoldToConfirmButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 export function DeckListPanel({ initialDecks }: { initialDecks: DeckDto[] }) {
@@ -74,9 +76,11 @@ export function DeckListPanel({ initialDecks }: { initialDecks: DeckDto[] }) {
           <Button component={Link} href="/decks/import" variant="light">
             {t("decks.importLimitless")}
           </Button>
-          <Button component={Link} href="/decks/new">
-            {t("decks.newDeck")}
-          </Button>
+          <Magnetic>
+            <Button component={Link} href="/decks/new">
+              {t("decks.newDeck")}
+            </Button>
+          </Magnetic>
         </Group>
       </Group>
 
@@ -178,16 +182,16 @@ export function DeckListPanel({ initialDecks }: { initialDecks: DeckDto[] }) {
                   >
                     {t("decks.cover")}
                   </Button>
-                  <Button
+                  <HoldToConfirmButton
                     variant="subtle"
                     color="red"
                     size="compact-sm"
                     aria-label={t("decks.deleteNamed", { name: deck.name })}
                     loading={pendingId === deck.id}
-                    onClick={() => onDelete(deck.id)}
+                    onConfirm={() => void onDelete(deck.id)}
                   >
                     {t("common.delete")}
-                  </Button>
+                  </HoldToConfirmButton>
                 </Group>
               </Stack>
             </div>

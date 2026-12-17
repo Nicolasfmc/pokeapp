@@ -15,6 +15,7 @@ export const decks = defineMessages({
   ],
   "decks.createDeck": ["Create deck", "Criar deck"],
   "decks.import": ["Import", "Importar"],
+  "decks.importing": ["Importing…", "Importando…"],
   "decks.open": ["Open {name}", "Abrir {name}"],
   "decks.coverOf": ["Cover of {name}", "Capa de {name}"],
   "decks.cover": ["Cover", "Capa"],

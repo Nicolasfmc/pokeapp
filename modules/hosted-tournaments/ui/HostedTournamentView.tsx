@@ -16,6 +16,7 @@ import {
   Title,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
+import { GlideTabsList } from "@/components/motion/GlideTabsList";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import type { HostedTournamentViewDto } from "../types";
 import { callApi, PlayerName, RoundTimer } from "./shared";
@@ -222,18 +223,20 @@ export function HostedTournamentView({ initialView }: { initialView: HostedTourn
         />
       ) : null}
 
-      <Tabs value={tab} onChange={(value) => value && setTab(value)} keepMounted={false}>
-        <Tabs.List className="flex-nowrap overflow-x-auto">
-          <Tabs.Tab value="players">{t("hosted.tabPlayers", { count: view.players.length })}</Tabs.Tab>
-          {view.rounds.map((round) => (
-            <Tabs.Tab key={round.number} value={`r${round.number}`}>
-              {t("hosted.roundTab", { n: round.number })}
-            </Tabs.Tab>
-          ))}
-          {tournament.status !== "REGISTRATION" ? (
-            <Tabs.Tab value="standings">{t("hosted.tabStandings")}</Tabs.Tab>
-          ) : null}
-        </Tabs.List>
+      <Tabs variant="none" value={tab} onChange={(value) => value && setTab(value)} keepMounted={false}>
+        <GlideTabsList
+          value={tab}
+          tabs={[
+            { value: "players", label: t("hosted.tabPlayers", { count: view.players.length }) },
+            ...view.rounds.map((round) => ({
+              value: `r${round.number}`,
+              label: t("hosted.roundTab", { n: round.number }),
+            })),
+            ...(tournament.status !== "REGISTRATION"
+              ? [{ value: "standings", label: t("hosted.tabStandings") }]
+              : []),
+          ]}
+        />
 
         <Tabs.Panel value="players" pt="md">
           <PlayersList view={view} act={act} />

@@ -10,6 +10,7 @@ import { listInventoryItems } from "@/server/services/inventory";
 import { getInventoryCheckSummaries } from "@/server/services/inventory-check";
 import { CardArt } from "@/modules/cards/ui/CardImage";
 import { getTranslator } from "@/lib/i18n/server";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getTranslator();
@@ -44,7 +45,7 @@ function Panel({
       <div className="flex items-center justify-between gap-2">
         <Text fw={700}>{title}</Text>
         {href ? (
-          <Link href={href} className="text-sm text-[var(--sb-accent)] no-underline">
+          <Link href={href} className="text-sm text-[var(--sb-accent-ink)] no-underline">
             {linkLabel}
           </Link>
         ) : null}
@@ -92,7 +93,7 @@ export default async function DashboardPage() {
   const isEmpty = decks.length === 0 && inventory.length === 0 && matches.length === 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-2 py-6 sm:px-4">
+    <div className="sb-rise mx-auto flex w-full max-w-6xl flex-col gap-6 px-2 py-6 sm:px-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Title order={2}>{t("home.hello", { name: user.username })}</Title>
@@ -103,16 +104,18 @@ export default async function DashboardPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/decks/import"
-            className="rounded-md bg-[var(--sb-accent-soft)] px-3 py-1.5 text-sm font-semibold text-[var(--sb-accent)] no-underline"
+            className="rounded-md bg-[var(--sb-accent-soft)] px-3 py-1.5 text-sm font-semibold text-[var(--sb-accent-ink)] no-underline"
           >
             {t("home.importDeck")}
           </Link>
-          <Link
-            href="/training"
-            className="rounded-md bg-[var(--sb-accent)] px-3 py-1.5 text-sm font-semibold text-white no-underline"
-          >
-            {t("home.logMatch")}
-          </Link>
+          <Magnetic>
+            <Link
+              href="/training"
+              className="rounded-md bg-[var(--sb-accent)] px-3 py-1.5 text-sm font-semibold text-black no-underline shadow-[0_6px_16px_-8px_var(--sb-accent)]"
+            >
+              {t("home.logMatch")}
+            </Link>
+          </Magnetic>
         </div>
       </div>
 

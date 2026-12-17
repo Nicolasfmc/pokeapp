@@ -11,9 +11,11 @@ export const shell = defineMessages({
   "nav.profile": ["Profile", "Perfil"],
   "shell.openNav": ["Open navigation", "Abrir navegação"],
   "shell.toggleTheme": ["Toggle light/dark theme", "Alternar tema claro/escuro"],
-  "shell.lightTheme": ["Light theme", "Tema claro"],
   "shell.darkTheme": ["Dark theme", "Tema escuro"],
   "shell.language": ["Language", "Idioma"],
+  "shell.searchCards": ["Search cards", "Buscar cartas"],
+  "shell.searchPlaceholder": ["Search cards…", "Buscar cartas…"],
+  "shell.searchShortcut": ["Search cards (press /)", "Buscar cartas (tecla /)"],
   "meta.description": [
     "Collection, decks, inventory and training for competitive Pokémon TCG.",
     "Coleção, decks, inventário e treinamento para Pokémon TCG competitivo.",

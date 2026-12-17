@@ -12,5 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DecksPage() {
   const user = await requireUser();
   const decks = await listDecks(user.id);
-  return <DeckListPanel initialDecks={decks} />;
+  return (
+    <section className="mx-auto w-full max-w-6xl px-2 py-6 sm:px-4">
+      <DeckListPanel initialDecks={decks} />
+    </section>
+  );
 }

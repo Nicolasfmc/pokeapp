@@ -195,7 +195,6 @@ export const hosted = defineMessages({
     "Encerrar o torneio agora? A classificação fica definitiva.",
   ],
   "hosted.delete": ["Delete tournament", "Excluir torneio"],
-  "hosted.deleteConfirm": ["Delete this tournament?", "Excluir este torneio?"],
   "hosted.pause": ["Pause", "Pausar"],
   "hosted.resume": ["Resume", "Retomar"],
   "hosted.addMinutes": ["+{n} min", "+{n} min"],

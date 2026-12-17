@@ -3,7 +3,6 @@
 import { FormEvent, useMemo, useState, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ActionIcon,
   Badge,
   Button,
   Group,
@@ -23,6 +22,7 @@ import type {
   MatchResultValue,
   TurnOrderValue,
 } from "./types";
+import { HoldToConfirmButton } from "@/components/motion/HoldToConfirmButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 const RESULTS: MatchResultValue[] = ["WIN", "LOSS", "DRAW", "UNKNOWN"];
@@ -546,15 +546,16 @@ export function TrainingPanel({
                   >
                     {t("common.edit")}
                   </Button>
-                  <ActionIcon
+                  <HoldToConfirmButton
                     variant="subtle"
                     color="red"
+                    size="compact-sm"
                     aria-label={t("training.deleteMatch")}
-                    onClick={() => onDelete(match.id)}
+                    onConfirm={() => void onDelete(match.id)}
                     disabled={pending}
                   >
-                    ×
-                  </ActionIcon>
+                    {t("common.delete")}
+                  </HoldToConfirmButton>
                 </Group>
               </Group>
 
@@ -562,7 +563,7 @@ export function TrainingPanel({
                 <form onSubmit={onSaveEdit}>
                   <Stack
                     gap="sm"
-                    className="rounded-lg border border-[var(--sb-line)] bg-[var(--sb-bg)]/40 px-3 py-3"
+                    className="rounded-lg border border-[var(--sb-line)] bg-[var(--sb-surface)]/40 px-3 py-3"
                   >
                     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                       <Select

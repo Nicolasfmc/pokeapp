@@ -12,6 +12,7 @@ import {
   Text,
 } from "@mantine/core";
 import type { DeckDto } from "./types";
+import { ProgressButton } from "@/components/motion/ProgressButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 type AllocationRow = {
@@ -33,6 +34,7 @@ export function DeckSleevePanel({ deck, onDeckChange }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [sleeving, setSleeving] = useState(false);
   const [sourceDeckId, setSourceDeckId] = useState<string | null>(null);
   const [sleevedSources, setSleevedSources] = useState<
     Array<{ value: string; label: string }>
@@ -93,6 +95,15 @@ export function DeckSleevePanel({ deck, onDeckChange }: Props) {
   }, [deck.id, isSleeved, deck.updatedAt]);
 
   const visibleAllocations = isSleeved ? allocations : [];
+
+  async function onSleeveClick() {
+    setSleeving(true);
+    try {
+      await onSleeve();
+    } finally {
+      setSleeving(false);
+    }
+  }
 
   async function onSleeve() {
     setError(null);
@@ -207,9 +218,14 @@ export function DeckSleevePanel({ deck, onDeckChange }: Props) {
 
       <Group gap="sm" wrap="wrap">
         {!isSleeved ? (
-          <Button loading={pending} onClick={onSleeve}>
+          <ProgressButton
+            pending={sleeving}
+            pendingLabel={t("sleeve.marking")}
+            disabled={pending && !sleeving}
+            onClick={() => void onSleeveClick()}
+          >
             {t("sleeve.mark")}
-          </Button>
+          </ProgressButton>
         ) : (
           <Button loading={pending} variant="light" onClick={onUnsleeve}>
             {t("sleeve.unsleeve")}

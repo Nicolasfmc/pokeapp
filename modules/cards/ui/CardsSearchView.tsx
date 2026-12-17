@@ -22,7 +22,7 @@ export async function CardsSearchView({ initialSets, result }: CardsSearchViewPr
   const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-2 py-6 sm:px-4">
+    <section className="sb-rise mx-auto w-full max-w-6xl px-2 py-6 sm:px-4">
       <Stack gap="lg">
         <div>
           <Title
